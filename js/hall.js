@@ -1,14 +1,13 @@
 /* The dark museum hall on the first screen.
-   The hall and the Watchman were rendered once from the game's own models into colour, surface and depth
-   images. This script relights those images every frame, so the light, shadows and reflections are real
-   while the page stays small enough for a phone. */
+   The hall was rendered once from the game's own models into colour, surface and depth images. This script
+   relights those images every frame, so the light, shadows and reflections are real while the page stays
+   small enough for a phone. */
 (() => {
   const canvas = document.getElementById('hall');
   const hero = canvas.closest('.hero');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const DATA = {"0":{"rect":[0.5537109375,0.3645833333333333,0.0625,0.3888888888888889],"face":[0.5945638020833334,0.40151515151515155]},"1":{"rect":[0.67578125,0.2743055555555556,0.103515625,0.5711805555555556],"face":[0.70562744140625,0.3269314236111111]},"2":{"rect":[0.76171875,0.08680555555555555,0.2373046875,0.9131944444444444],"face":[0.8534670525196335,0.19580333769633507]},"3":{"rect":[0.7529296875,0.1232638888888889,0.2470703125,0.8767361111111112],"face":[0.8609266368620986,0.3028020674057085]},"cam":{"m":[[0.9997462034225464,-0.0008875693310983479,-0.022512003779411316,-1.2000000476837158],[-0.022529494017362595,-0.03938590735197067,-0.9989700317382812,-5.5],[-4.734318492793932e-10,0.9992237091064453,-0.039395906031131744,6.199999809265137],[0.0,0.0,0.0,1.0]],"fov":1.2480461597442627}};
+  const DATA = {"cam":{"m":[[0.9997462034225464,-0.0008875693310983479,-0.022512003779411316,-1.2000000476837158],[-0.022529494017362595,-0.03938590735197067,-0.9989700317382812,-5.5],[-4.734318492793932e-10,0.9992237091064453,-0.039395906031131744,6.199999809265137],[0.0,0.0,0.0,1.0]],"fov":1.2480461597442627}};
   const DIR = 'img/hall/';
-  const POSES = 4;
 
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
   if (!gl) return;
@@ -17,14 +16,12 @@
   const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const HEAD = `precision highp float;
 uniform vec2 res;uniform vec4 view;uniform vec2 tanv;uniform mat3 rot;uniform vec3 eye,torch,aim;
-uniform float power,shown,time;uniform vec4 rect;
-uniform sampler2D rA,rL,rN,rD,mA,mN,mD,shade;
+uniform float power,time;
+uniform sampler2D rA,rL,rN,rD,shade;
 const int STEPS=${small ? 20 : 40};
 float unpack(vec3 d){float v=(d.r*255.*256.+d.g*255.)/65535.;return 4./max(v,.0004);}
 bool inside(vec2 q){return q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.;}
-vec2 local(vec2 uv){return (uv-rect.xy)/rect.zw;}
-float depthAt(vec2 uv){float z=unpack(texture2D(rD,uv).rgb);vec2 q=local(uv);
-  if(shown>.5&&inside(q))z=min(z,unpack(texture2D(mD,q).rgb));return z;}
+float depthAt(vec2 uv){return unpack(texture2D(rD,uv).rgb);}
 vec3 world(vec2 uv,float z){vec2 n=vec2(uv.x*2.-1.,1.-uv.y*2.);return eye+rot*(vec3(n*tanv,-1.)*z);}
 vec3 project(vec3 p){vec3 c=(p-eye)*rot;return vec3(.5+.5*c.x/(-c.z*tanv.x),.5-.5*c.y/(-c.z*tanv.y),-c.z);}
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
@@ -64,15 +61,7 @@ void main(){
   vec3 alb=pow(texture2D(rA,uv).rgb,vec3(2.2));
   vec3 amb=pow(texture2D(rL,uv).rgb,vec3(2.2));
   vec3 nrm=texture2D(rN,uv).rgb*2.-1.;
-  vec3 rd=texture2D(rD,uv).rgb;float z=unpack(rd),rough=rd.b,glow=0.;
-  vec2 q=local(uv);
-  if(shown>.01&&inside(q)){
-    vec4 m=texture2D(mA,q);float a=m.a*shown;
-    if(a>.004){vec3 mc=pow(m.rgb,vec3(2.2)),mn=texture2D(mN,q).rgb*2.-1.;vec3 md=texture2D(mD,q).rgb;
-      alb=mix(alb,mc,a);nrm=normalize(mix(nrm,mn,a)+1e-4);
-      amb=mix(amb,mc*(.012+.03*max(mn.z,0.)+.035*max(-mn.x*.4+mn.y*.6,0.))*vec3(.6,.75,1.),a);
-      if(m.a>.5){z=unpack(md);rough=.62;}glow=md.b*a;}
-  }
+  vec3 rd=texture2D(rD,uv).rgb;float z=unpack(rd),rough=rd.b;
   nrm=normalize(nrm);
   vec3 P=world(uv,z),toL=torch-P;float d=length(toL);vec3 L=toL/d,V=normalize(eye-P);
   vec3 axis=normalize(aim-torch);float c=dot(-L,axis);
@@ -90,7 +79,6 @@ void main(){
   }
   /* light bouncing off whatever the torch is on */
   float dA=length(aim-P);col+=alb*vec3(1.,.78,.58)*power*.05/(1.+dA*dA*.018);
-  col+=vec3(1.,.86,.55)*glow*2.2;
   col=1.-exp(-col*1.75);
   col=pow(col,vec3(1./2.2));
   col+=(hash(gl_FragCoord.xy+time)-.5)*.018;
@@ -153,10 +141,6 @@ void main(){
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return t;
   };
-  const set = async (name) => {
-    const [a, n, d] = await Promise.all([image(name + '-a'), image(name + '-n'), image(name + '-d')]);
-    return [texture(a), texture(n), texture(d, true)];
-  };
   const bind = (unit, name, tex) => {
     gl.activeTexture(gl.TEXTURE0 + unit);
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -173,8 +157,8 @@ void main(){
 
   const view = [0, 0, 1, 1];
   const light = { x: .6, y: .45 }, want = { x: .6, y: .45 };
-  let pan = .6, power = 0, pose = 0, shown = 1, target = 1, seen = 0, away = 0, last = 0, touched = -1e9;
-  let running = false, visible = true, sets = [];
+  let pan = .6, power = 0, last = 0, touched = -1e9;
+  let running = false, visible = true, ready = false;
 
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -198,7 +182,6 @@ void main(){
     both((u) => {
       gl.uniform4fv(u.view, view);
       gl.uniform3fv(u.aim, aim);
-      gl.uniform1f(u.shown, shown);
     });
     gl.useProgram(shadowPass.prog);
     gl.bindFramebuffer(gl.FRAMEBUFFER, half.fbo);
@@ -217,17 +200,6 @@ void main(){
     gl.uniform1f(lightPass.u.time, still.matches ? 0 : (now / 1000) % 10);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-  const usePose = (i) => {
-    pose = i;
-    both((u) => gl.uniform4fv(u.rect, DATA[i].rect));
-    bind(4, 'mA', sets[i][0]);
-    bind(5, 'mN', sets[i][1]);
-    bind(6, 'mD', sets[i][2]);
-  };
-  const lit = () => {
-    const f = DATA[pose].face, dx = (light.x - f[0]) * 16 / 9, dy = light.y - f[1];
-    return Math.hypot(dx, dy) < (pose > 1 ? .34 : .24);
-  };
   const tick = (now) => {
     if (!running) return;
     const dt = Math.min(.05, (now - last) / 1000 || 0);
@@ -243,18 +215,11 @@ void main(){
     const narrow = canvas.width / canvas.height < 1.2;
     pan += ((narrow ? Math.max(.5, light.x) : .5) - pan) * (1 - Math.exp(-dt * 1.6));
     power += (1 - power) * (1 - Math.exp(-dt * 1.8));
-    /* the Watchman only moves when the light is off him */
-    if (lit()) { seen += dt; away = 0; } else if (seen > .5) away += dt;
-    if (away > .7) target = 0;
-    if (target === 0 && shown < .02 && sets.length > 1) {
-      if (!lit()) { usePose((pose + 1) % sets.length); target = 1; seen = 0; away = 0; }
-    }
-    shown += (target - shown) * (1 - Math.exp(-dt * 7));
     draw(now);
     requestAnimationFrame(tick);
   };
   const run = () => {
-    const go = visible && !document.hidden && !still.matches && sets.length;
+    const go = visible && !document.hidden && !still.matches && ready;
     if (go && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
     if (!go) running = false;
   };
@@ -269,13 +234,11 @@ void main(){
   hero.addEventListener('touchmove', steer, { passive: true });
 
   (async () => {
-    const [a, l, n, d, first] = await Promise.all([image('room-a'), image('room-l'), image('room-n'), image('room-d'), set('m0')]);
+    const [a, l, n, d] = await Promise.all([image('room-a'), image('room-l'), image('room-n'), image('room-d')]);
     bind(0, 'rA', texture(a));
     bind(1, 'rL', texture(l));
     bind(2, 'rN', texture(n));
     bind(3, 'rD', texture(d, true));
-    sets = [first];
-    usePose(0);
     both((u) => {
       gl.uniform2f(u.tanv, tx, ty);
       gl.uniformMatrix3fv(u.rot, false, [...right, ...up, ...back]);
@@ -284,18 +247,16 @@ void main(){
     });
     size();
     if (still.matches) { power = 1; light.x = .6; light.y = .4; pan = .6; }
+    ready = true;
     draw(0);
     canvas.classList.add('on');
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(hero);
     document.addEventListener('visibilitychange', run);
     still.addEventListener('change', run);
     addEventListener('resize', () => { size(); if (!running) draw(0); });
-    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); running = false; sets = []; canvas.classList.remove('on'); });
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); running = false; ready = false; canvas.classList.remove('on'); });
     run();
-    for (let i = 1; i < POSES; i++) {
-      sets.push(await set('m' + i));
-    }
   })().catch(() => canvas.classList.remove('on'));
   /* hook for tests */
-  canvas.show = (i, x, y, p = .5) => { running = false; usePose(i); light.x = x; light.y = y; power = 1; shown = 1; pan = p; draw(0); };
+  canvas.show = (x, y, p = .5) => { running = false; light.x = x; light.y = y; power = 1; pan = p; draw(0); };
 })();

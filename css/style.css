@@ -44,7 +44,7 @@ nav a:hover{text-decoration:underline}
 .intro{padding:24px max(5vw,18px);width:min(720px,100%);margin-block:auto}
 h1{font-size:clamp(84px,14vw,216px);line-height:.8;margin:0 0 .16em -.02em;text-shadow:0 2px 30px #120807}
 .intro p{text-shadow:0 1px 14px #120807}
-.lead{font-size:clamp(18px,1.55vw,22px);line-height:1.45;max-width:28em}
+.lead{font-size:clamp(18px,1.55vw,22px);line-height:1.45;max-width:25em}
 .goal{font-size:clamp(18px,1.55vw,22px);line-height:1.4;font-weight:700;margin:14px 0 26px;max-width:29em}
 .intro .links p,.intro .button{text-shadow:none}
 .hint{padding:0 max(5vw,18px) 22px;font-size:15px;opacity:.86}
@@ -126,8 +126,7 @@ figcaption{font-size:15px;line-height:1.4;margin-top:14px}
 .cast b,.modes b,.built b,.way b{display:block;font-weight:700}
 .cast figcaption b,.modes b{font-size:19px}
 .modes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.modes img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.modes p{margin-top:12px}
+.modes li{border-top:2px solid #f6ead252;padding-top:14px}
 
 /* FerroviaX */
 .screen img{width:100%;border:3px solid var(--ink);border-top-width:22px;box-shadow:14px 14px 0 #c78c00}
@@ -187,12 +186,10 @@ pre{margin-top:14px;padding:14px;background:#000;font:14px/1.6 ui-monospace,Cons
 
 /* exit */
 .dark{padding-bottom:0;overflow:hidden}
-.exit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:var(--gap);align-items:end}
 .exit>div{padding-bottom:clamp(48px,7vw,96px)}
 .exit .big{margin:20px 0 26px;max-width:30em}
 .exit li a{display:inline-flex;align-items:center;min-height:48px;font-size:clamp(19px,2vw,26px);font-weight:600;overflow-wrap:anywhere}
 .exit .note{margin-top:30px;max-width:56ch}
-.exit img{justify-self:center;max-height:640px;width:auto}
 
 @media (max-width:1000px){
   .opening,.split,.way,.board,.found{grid-template-columns:minmax(0,1fr)}
@@ -228,9 +225,6 @@ pre{margin-top:14px;padding:14px;background:#000;font:14px/1.6 ui-monospace,Cons
   .label div{grid-template-columns:5.6em minmax(0,1fr)}
   .jobs,.skills,.modes{grid-template-columns:minmax(0,1fr)}
   .jobs{gap:30px}
-  .modes li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}
-  .modes img{aspect-ratio:1}
-  .modes p{margin:0}
   .cast{column-gap:10px}
   .cast figcaption{font-size:14px;line-height:1.35}.cast figcaption b{font-size:16px}
   .cast figure{align-self:stretch;display:flex;flex-direction:column}
@@ -240,8 +234,5 @@ pre{margin-top:14px;padding:14px;background:#000;font:14px/1.6 ui-monospace,Cons
   .built .screen{order:3}
   #mqtt fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
   .way li{grid-template-columns:minmax(0,1fr);gap:2px}
-  .exit{grid-template-columns:minmax(0,1fr);gap:0}
-  .exit>div{padding-bottom:20px}
-  .exit img{max-height:420px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.hint{visibility:hidden}}

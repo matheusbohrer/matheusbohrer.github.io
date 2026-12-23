@@ -2,17 +2,17 @@
 
 My portfolio website: [matheusbohrer.github.io](https://matheusbohrer.github.io)
 
-![First screen: a dark museum hall with a dinosaur skeleton and the Watchman](docs/preview.jpg)
+![First screen: a dark museum hall with a dinosaur skeleton](docs/preview.jpg)
 
 Built with Claude Code. It is plain HTML, CSS and JavaScript, with no libraries and no build step.
 
 ## The hall on the first screen
 
-You light the hall with your cursor or finger. The Watchman, a monster from [our Roblox game](https://www.roblox.com/games/138287666250284), moves only while your light is off him.
+You light the hall with your cursor or finger. It is built from the models of [The Watchman](https://www.roblox.com/games/138287666250284), our Roblox game.
 
-- The hall and the Watchman's four poses were rendered once in Blender from the game's models, as color, surface direction and depth images.
+- The hall was rendered once in Blender, as color, surface direction and depth images.
 - [`js/hall.js`](js/hall.js) relights those images on every frame in WebGL. Shadows come from following each light ray through the depth image, at half size, and are then smoothed without crossing edges.
-- The 3D models are not in this repository, and the hall images come to about 700 KB.
+- The 3D models are not in this repository, and the hall images come to about 330 KB.
 - Without WebGL, or with reduced motion turned on, visitors see a still picture.
 
 ## Two things to try
