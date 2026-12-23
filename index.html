@@ -1,113 +1,108 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfólio - Matheus Bohrer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matheus Bohrer, computer science student and developer</title>
+  <meta name="description" content="Matheus Bohrer studies computer science at the University of Kentucky and builds a multiplayer Roblox game with AI coding agents, web apps, and ESP32 devices.">
+  <meta property="og:title" content="Matheus Bohrer">
+  <meta property="og:description" content="Computer science student at the University of Kentucky. Games built with AI agents, web apps, and ESP32 devices.">
+  <meta property="og:image" content="https://matheusbohrer.github.io/images/the-watchman.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://matheusbohrer.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 0v32' stroke='%231c49c2' stroke-width='6'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff' stroke='%23141a26' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="sidebar">
-    <div class="profile">
-      <img src="/images/dean.jpg" alt="Foto de Perfil">
-      <h2>Matheus Bohrer</h2>
-      <p>Desenvolvedor de Sistemas</p>
-    </div>
-    <nav>
-      <a href="#home" class="active">🏠 Home</a>
-      <a href="#projects">💻 Projetos</a>
-      <a href="#codes">🖥️ Códigos</a>
-      <a href="#about">ℹ️ Sobre mim</a>
-      <a href="#contact">📩 Contato</a>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="top">
+    <h1>Matheus Bohrer</h1>
+    <p class="lead">I study computer science at the University of Kentucky. I direct AI coding agents on a live multiplayer game, and I have led a student team building a railway web app with ESP32 boards.</p>
+    <p class="goal">Looking for a summer 2027 internship in software engineering or AI.</p>
+    <nav aria-label="Links">
+      <a class="button" href="https://github.com/matheusbohrer">GitHub</a>
+      <a class="button" href="https://www.linkedin.com/in/matheusbohrer">LinkedIn</a>
     </nav>
-  </div>
+  </header>
 
-  <div class="content">
-    <!-- HOME -->
-    <section id="home">
-      <h1>Bem-vindo!</h1>
-      <p>Este é meu portfólio profissional. Aqui você encontrará meus projetos, códigos e mais sobre mim.</p>
+  <main>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+
+      <ol class="line">
+        <li class="stop">
+          <article>
+            <p class="when">Nov 2026 to now</p>
+            <h3>The Watchman</h3>
+            <p class="what">A multiplayer horror game on Roblox. Up to 10 players repair generators and escape a museum while player-controlled monsters hunt them.</p>
+            <img src="images/the-watchman.jpg" width="768" height="432" alt="Cover art for The Watchman: a player hides behind a door while the monster in a guard uniform leans in">
+            <ul>
+              <li>Co-created with a team of three. I set the design direction by playing builds and choosing what changes.</li>
+              <li>AI coding agents (Claude Code) write the Luau under written project rules. I added critic agents that review each map area and send problems back until they are fixed.</li>
+              <li>Pull requests merge only after format, lint, unit test and build checks pass in GitHub Actions. The team has merged more than 700.</li>
+              <li>I control every staging and production release.</li>
+            </ul>
+            <p class="tech">Roblox, Luau, Rojo, GitHub Actions, Claude Code</p>
+            <p class="links"><a href="https://www.roblox.com/games/138287666250284">Play it on Roblox</a></p>
+          </article>
+        </li>
+
+        <li class="stop">
+          <article>
+            <p class="when">Apr to Dec 2025</p>
+            <h3>FerroviaX</h3>
+            <p class="what">A railway management web app, built by a student team at SESI/SENAI in Brazil. I was lead developer and made 74 of the main repository's 134 commits.</p>
+            <img src="images/ferroviax-map.jpg" width="1280" height="800" loading="lazy" alt="FerroviaX map page: eleven stations across Brazil and one route">
+            <ul>
+              <li>Built the PHP admin panel for user roles, trains, drivers, sensors, service alerts and support tickets.</li>
+              <li>Created the MySQL tables for alerts, app ratings and support tickets, linked to users with foreign keys.</li>
+              <li>Built the map page with Leaflet and OpenStreetMap, with address search.</li>
+            </ul>
+            <p class="tech">PHP, MySQL, JavaScript, Leaflet, Bootstrap</p>
+            <p class="links"><a href="https://github.com/matheusbohrer/FerroviaX-Project">See the code</a></p>
+          </article>
+        </li>
+
+        <li class="stop">
+          <article>
+            <p class="when">Sep to Dec 2025</p>
+            <h3>FerroviaX IoT</h3>
+            <p class="what">Firmware for the ESP32 boards in FerroviaX: three stations and a train that exchange messages over Wi-Fi through an MQTT broker.</p>
+            <ul>
+              <li>I programmed two of the four boards in C++, the first station and the train.</li>
+            </ul>
+            <p class="tech">C++, ESP32, Arduino, MQTT</p>
+            <p class="links"><a href="https://github.com/matheusbohrer/FerroviaX-IoT">See the code</a></p>
+          </article>
+        </li>
+      </ol>
     </section>
 
-    <!-- PROJETOS -->
-    <section id="projects">
-      <h1>Projetos</h1>
-      <div class="projects-grid">
-        <div class="project-card">
-          <img src="/images/projeto1.jpg" alt="Projeto 1">
-          <h3>Projeto 1</h3>
-          <p>Descrição breve do projeto 1.</p>
-        </div>
-        <div class="project-card">
-          <img src="/images/projeto2.jpg" alt="Projeto 2">
-          <h3>Projeto 2</h3>
-          <p>Descrição breve do projeto 2.</p>
-        </div>
-        <div class="project-card">
-          <img src="/images/projeto3.jpg" alt="Projeto 3">
-          <h3>Projeto 3</h3>
-          <p>Descrição breve do projeto 3.</p>
-        </div>
-      </div>
+    <section aria-labelledby="work-title">
+      <h2 id="work-title">Experience</h2>
+      <dl class="rows">
+        <div><dt>TRUST Hub, UK Innovate<span>Oct 2026 to now</span></dt><dd>Intern. I research markets and potential partners for university innovations and prepare commercialization reports.</dd></div>
+        <div><dt>UK College of Design<span>Sep to Dec 2026</span></dt><dd>WRAP Research Assistant. I created the media strategy, production workflow and 16 reusable templates for a research podcast.</dd></div>
+        <div><dt>University of Kentucky<span>Fall 2026 to now</span></dt><dd>International Student Ambassador. I contact and guide prospective international students around the world.</dd></div>
+      </dl>
     </section>
 
-    <!-- CÓDIGOS -->
-    <section id="codes">
-      <h1>Códigos</h1>
-      <div class="codes-list">
-        <div class="code-card">
-          <h3>Projeto Frontend</h3>
-          <pre><code>&lt;!-- Seu código HTML, CSS ou JS --&gt;</code></pre>
-        </div>
-        <div class="code-card">
-          <h3>Projeto Backend</h3>
-          <pre><code># Seu código Python, PHP ou outro</code></pre>
-        </div>
-      </div>
+    <section aria-labelledby="study-title">
+      <h2 id="study-title">Education and skills</h2>
+      <dl class="rows">
+        <div><dt>University of Kentucky<span>Expected May 2030</span></dt><dd>B.S. in Computer Science.</dd></div>
+        <div><dt>SESI/SENAI, Brazil<span>2025</span></dt><dd>Technical Diploma in Systems Development, completed alongside high school.</dd></div>
+        <div><dt>Languages I code in</dt><dd>PHP, JavaScript, SQL, C, C++ for ESP32 and Arduino, HTML and CSS, MATLAB. Python at a basic level, and practicing.</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, MySQL, Leaflet, Bootstrap, MQTT, Arduino IDE, Roblox Studio, Claude Code.</dd></div>
+        <div><dt>Languages I speak</dt><dd>Portuguese (native) and English (fluent).</dd></div>
+      </dl>
     </section>
+  </main>
 
-    <!-- SOBRE MIM -->
-    <section id="about">
-      <h1>Sobre mim</h1>
-      <p>Sou técnico em desenvolvimento de sistemas e apaixonado por criar soluções digitais criativas. Tenho experiência com:</p>
-      <ul>
-        <li>Desenvolvimento Web (HTML, CSS, JavaScript)</li>
-        <li>Backend (Node.js, PHP, Python)</li>
-        <li>Bancos de Dados (MySQL, MongoDB)</li>
-        <li>Git/GitHub para versionamento de projetos</li>
-      </ul>
-    </section>
-
-    <!-- CONTATO -->
-    <section id="contact">
-      <h1>Contato</h1>
-      <p>Email: matheus@email.com</p>
-      <p>Telefone: (XX) XXXXX-XXXX</p>
-      <p>LinkedIn: <a href="#">linkedin.com/in/matheusbohrer</a></p>
-      <p>GitHub: <a href="#">github.com/matheusbohrer</a></p>
-    </section>
-  </div>
-
-  <script>
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('.sidebar nav a');
-
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        if (pageYOffset >= sectionTop - 100) {
-          current = section.getAttribute('id');
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + current) {
-          link.classList.add('active');
-        }
-      });
-    });
-  </script>
+  <footer>
+    <p>The best way to reach me is <a href="https://www.linkedin.com/in/matheusbohrer">LinkedIn</a>.</p>
+  </footer>
 </body>
 </html>
