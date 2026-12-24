@@ -8,7 +8,7 @@ Built with Claude Code. It is plain HTML, CSS and JavaScript, with no libraries 
 
 ## The hall on the first screen
 
-You light the hall with your cursor or finger. It is built from the models of [The Watchman](https://www.roblox.com/games/138287666250284), our Roblox game.
+You light the hall with your cursor or finger. It is built from the models of [Turn to Stone](https://www.roblox.com/games/138287666250284), our Roblox game.
 
 - The hall was rendered once in Blender, as color, surface direction and depth images.
 - [`js/hall.js`](js/hall.js) relights those images on every frame in WebGL. Shadows come from following each light ray through the depth image, at half size, and are then smoothed without crossing edges.
@@ -30,4 +30,4 @@ Then open <http://localhost:8000>.
 
 ## Credits
 
-The fonts are League Gothic and Libre Franklin, under the [SIL Open Font License](fonts/OFL.txt). Game art and models belong to The Watchman's team. The land outlines on the map come from Natural Earth.
+The fonts are League Gothic and Libre Franklin, under the [SIL Open Font License](fonts/OFL.txt). Game art and models belong to the Turn to Stone team. The land outlines on the map come from Natural Earth.
